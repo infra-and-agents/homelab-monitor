@@ -1,0 +1,30 @@
+{
+  "host": "nas-01",
+  "base": "/opt/monitor",
+  "host_labels": {"nas-01": "nas-01", "server-01": "server-01", "ups-rack-1": "rack 1", "ups-rack-2": "rack 2", "ups-rack-3": "rack 3"},
+
+  "llm_url": "http://127.0.0.1:8080",
+  "model": "local-model",
+  "second_model": "local-model-large",
+  "gpu_check_cmd": "",
+
+  "push_url": "",
+  "push_from": "",
+  "push_to": [],
+
+  "ilos": {"nas-01": "192.0.2.11", "server-01": "192.0.2.12"},
+  "ilo_creds": "/opt/monitor/secrets/ilo_creds.json",
+
+  "ups_cards": {"ups-rack-3": "192.0.2.23"},
+  "ups_card_info": {"ups-rack-3": {"name": "Rack UPS 3", "via": "its network card", "where": "rack B"}},
+  "nut_ups": {
+    "ups-rack-1": {"ups": "rack1@localhost", "name": "Rack UPS 1", "via": "the UPS service on nas-01", "where": "rack A",
+                   "feeds": "nas-01 supply 1, core switch", "runtime": true,
+                   "fix": "On nas-01: check the UPS service and the USB cable of UPS 1."},
+    "ups-rack-2": {"ups": "rack2@192.0.2.22", "name": "Rack UPS 2", "via": "its own UPS server", "where": "rack A",
+                   "feeds": "nas-01 supply 2, server-01",
+                   "fix": "Check the network cable of UPS 2."}
+  },
+  "nut_fast": ["ups-rack-1", "ups-rack-2"],
+  "ups_labels": {"ups-rack-1": "rack 1", "ups-rack-2": "rack 2", "ups-rack-3": "rack 3"}
+}
