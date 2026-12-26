@@ -1,0 +1,4 @@
+!! URGENT - nas-01
+pool tank changed: ONLINE -> DEGRADED. Rated URGENT by fixed rule (pool is DEGRADED and no resilver is running); no model reading, because the GPU is absent.
+
+Action: A pool member is out; every disk shown ONLINE or DEGRADED holds data. Do NOT pull any, even with bad SMART. Copy off what you cannot replace before any shutdown, then reconnect or replace only the member not shown ONLINE or DEGRADED. Let it resilver.

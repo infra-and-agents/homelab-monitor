@@ -1,0 +1,23 @@
+**Daily check** Mon 07 Jan 08:00
+
+**Needs attention**
+! nas-01: pool tank is DEGRADED
+! rack 2: battery REPLACE
+
+**Hosts**
+`HOST          STATUS
+nas-01        ATTN (see above)
+server-01     ok`
+
+**Pools**
+`POOL     USED  STATE
+fast      38%  ONLINE
+tank      62%  DEGRADED`
+
+**UPS**
+`UPS          STATE   LOAD BATT   IN
+rack 1       online   30% 100% 120V
+rack 2       online   30% 100% 120V
+rack 3       online   20% 100% 120V`
+
+24h: 3 changes, 1 alert sent · GPU absent, analysis paused
