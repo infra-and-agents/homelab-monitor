@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Something I built with AI</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #FFFFFF; color: #333333; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
+h1, h2, h3 { color: #1A3A5C; line-height: 1.25; }
+h1 { font-size: 2.1rem; margin: 0 0 6px; }
+h2 { font-size: 1.45rem; margin: 56px 0 14px; padding-top: 28px; border-top: 1px solid #D5DDE5; }
+h3 { font-size: 1.1rem; margin: 32px 0 8px; }
+p { margin: 0 0 16px; }
+ul { margin: 0 0 16px; padding-left: 22px; }
+li { margin-bottom: 9px; }
+.flows { display: flex; flex-wrap: wrap; gap: 28px; margin: 28px 0 8px; }
+figure { flex: 1 1 300px; max-width: 390px; margin: 0 auto; }
+figcaption { color: #1A3A5C; font-weight: 600; text-align: center; margin-bottom: 8px; }
+svg { display: block; width: 100%; height: auto; font-family: inherit; }
+pre { background: #F4F7FA; border: 1px solid #D5DDE5; border-radius: 8px; padding: 16px; margin: 0 0 16px; font: 13.5px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: break-word; }
+a { color: #1A5C96; }
+@media (max-width: 480px) { main { padding: 32px 18px 48px; } h1 { font-size: 1.7rem; } pre { font-size: 12px; padding: 12px; } }
+@media print { body { font-size: 11pt; } main { max-width: none; padding: 0; } h2 { margin-top: 28px; } h2, h3 { break-after: avoid; } pre, figure, li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Something I built with AI</h1>
+
+<h2>At home: a monitoring agent for my own servers</h2>
+<p>It runs every 15 minutes on my home storage server and watches storage, two rack servers, five UPS units, apps and backups.&nbsp; It tells me only when something needs me.&nbsp; It is at version 2.38 after more than 9,600 runs.</p>
+<div class="flows">
+<figure>
+<figcaption>Every 15 minutes</figcaption>
+<svg viewBox="0 0 390 518" role="img" aria-label="Collect, store changes, rate by rule, explain with a local model, alert the phone, re-check with a second model" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1A3A5C"/></marker></defs>
+<rect x="34" y="8" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">Collect</text>
+<text x="204" y="55" text-anchor="middle" font-size="14" fill="#333333">storage, UPS units, server hardware</text>
+<path d="M204 70 V93" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#a1)"/>
+<rect x="34" y="96" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="122" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">Store in SQLite</text>
+<text x="204" y="143" text-anchor="middle" font-size="14" fill="#333333">record an event only on a change</text>
+<path d="M204 158 V181" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#a1)"/>
+<rect x="34" y="184" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">Rules in code rate it</text>
+<text x="204" y="231" text-anchor="middle" font-size="14" fill="#333333">everything a rule can rate</text>
+<path d="M204 246 V269" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#a1)"/>
+<rect x="34" y="272" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="298" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">A local model explains</text>
+<text x="204" y="319" text-anchor="middle" font-size="14" fill="#333333">only what changed, on my own GPU</text>
+<path d="M204 334 V357" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#a1)"/>
+<rect x="34" y="360" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="386" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">Urgent alert to the phone</text>
+<text x="204" y="407" text-anchor="middle" font-size="14" fill="#333333">repeats held back for 12 hours</text>
+<path d="M204 422 V445" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#a1)"/>
+<rect x="34" y="448" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="474" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">A second model re-checks</text>
+<text x="204" y="495" text-anchor="middle" font-size="14" fill="#333333">the most serious one per run</text>
+</svg>
+</figure>
+<figure>
+<figcaption>Every release</figcaption>
+<svg viewBox="0 0 390 518" role="img" aria-label="Build, offline replay, seeded-bug test, my approval, guarded deploy, rollback script ready, then the next release" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1A3A5C"/></marker></defs>
+<rect x="34" y="8" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">Build</text>
+<text x="204" y="55" text-anchor="middle" font-size="14" fill="#333333">one version from the one before</text>
+<path d="M204 70 V93" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#a2)"/>
+<rect x="34" y="96" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="122" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">Offline replay</text>
+<text x="204" y="143" text-anchor="middle" font-size="14" fill="#333333">against recorded events</text>
+<path d="M204 158 V181" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#a2)"/>
+<rect x="34" y="184" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">Seeded-bug test</text>
+<text x="204" y="231" text-anchor="middle" font-size="14" fill="#333333">the tests must catch each bug</text>
+<path d="M204 246 V269" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#a2)"/>
+<rect x="34" y="272" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="298" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">My approval</text>
+<text x="204" y="319" text-anchor="middle" font-size="14" fill="#333333">I review the results</text>
+<path d="M204 334 V357" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#a2)"/>
+<rect x="34" y="360" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="386" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">Guarded deploy</text>
+<text x="204" y="407" text-anchor="middle" font-size="14" fill="#333333">tested build, expected live version</text>
+<path d="M204 422 V445" stroke="#1A3A5C" stroke-width="1.5" marker-end="url(#a2)"/>
+<rect x="34" y="448" width="340" height="62" rx="8" fill="#F4F7FA" stroke="#1A3A5C" stroke-width="1.5"/>
+<text x="204" y="474" text-anchor="middle" font-size="16" font-weight="600" fill="#1A3A5C">Rollback script</text>
+<text x="204" y="495" text-anchor="middle" font-size="14" fill="#333333">one step back to the last version</text>
+<path d="M34 479 H14 V39 H31" fill="none" stroke="#1A3A5C" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a2)"/>
+</svg>
+</figure>
+</div>
+
+<h3>What keeps it safe</h3>
+<ul>
+  <li>Rules in code rate everything a rule can rate.&nbsp; A model cannot rate a degraded storage pool below urgent, unless a rebuild is already running.</li>
+  <li>Where a wrong step could cost data, the advice text is fixed, not written by a model.&nbsp; That covers a pool that is down and a member out while another disk is failing.</li>
+  <li>If the model is missing, the rules still rate and send what they can.&nbsp; The rest waits.</li>
+  <li>Nothing goes to a cloud model.</li>
+  <li>Every release is replayed offline against recorded events before it ships.&nbsp; The last one passed 49 of 49 checks, and its tests caught 22 of 22 bugs put in on purpose.</li>
+  <li>The deploy script stops unless the build is the tested one and the live version is the expected one.&nbsp; Every release has its own rollback script.</li>
+</ul>
+
+<h3>Sample: an urgent alert</h3>
+<p>Both samples are real output of the public code on made-up data.&nbsp; No model was attached, so they also show what the rules do on their own.&nbsp; Bold and fixed-width text are shown as the phone shows them.</p>
+<pre>!! URGENT - nas-01
+pool tank changed: ONLINE -&gt; DEGRADED. Rated URGENT by fixed rule (pool is DEGRADED and no resilver is running); no model reading, because the GPU is absent.
+
+Action: A pool member is out; every disk shown ONLINE or DEGRADED holds data. Do NOT pull any, even with bad SMART. Copy off what you cannot replace before any shutdown, then reconnect or replace only the member not shown ONLINE or DEGRADED. Let it resilver.</pre>
+<h3>Sample: the daily summary</h3>
+<pre><strong>Daily check</strong> Mon 07 Jan 08:00
+
+<strong>Needs attention</strong>
+! nas-01: pool tank is DEGRADED
+! rack 2: battery REPLACE
+
+<strong>Hosts</strong>
+HOST          STATUS
+nas-01        ATTN (see above)
+server-01     ok
+
+<strong>Pools</strong>
+POOL     USED  STATE
+fast      38%  ONLINE
+tank      62%  DEGRADED
+
+<strong>UPS</strong>
+UPS          STATE   LOAD BATT   IN
+rack 1       online   30% 100% 120V
+rack 2       online   30% 100% 120V
+rack 3       online   20% 100% 120V
+
+24h: 3 changes, 1 alert sent · GPU absent, analysis paused</pre>
+
+<h3>See the code</h3>
+<p><a href="https://github.com/infra-and-agents/homelab-monitor">The public edition of the agent, with its tests</a>.&nbsp; It is a trimmed copy: the same engine, with the checks for storage, UPS units and server hardware only.&nbsp; It changes no settings on the systems it watches.</p>
+
+<h2>At work</h2>
+<p>At work I build AI agents and automations in a company service desk.&nbsp; That work is internal, so it is not shown here.</p>
+<h2>How I work with AI coding tools</h2>
+<p>Both were built with an AI coding agent under my direction: I set the requirements, the agent writes most of the code, and I review the results and approve every deploy.&nbsp; Where a rule or a fixed script does the job, I use no model.</p>
+</main>
+</body>
+</html>
